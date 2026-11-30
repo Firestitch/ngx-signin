@@ -20,7 +20,7 @@ import { FsFormDirective, FsFormModule } from '@firestitch/form';
 import { FsMessage } from '@firestitch/message';
 
 import { Observable, of, throwError } from 'rxjs';
-import { catchError, finalize, tap } from 'rxjs/operators';
+import { catchError, filter, finalize, tap } from 'rxjs/operators';
 
 import { ONE_TIME_PASSWORD_PREFIX } from '../../../../consts/one-time-password-prefix.const';
 import { signinRequiresVerification } from '../../helpers';
@@ -88,15 +88,19 @@ export class OneTimeCodeComponent implements OnInit {
 
     this._sendCode()
       .pipe(
+        // A refused send (e.g. too many code requests) has already shown the
+        // server's message; keep the typed digits and claim no new code.
+        filter((sent) => sent),
+        tap(() => {
+          this._clearCode();
+          this._message.success('We sent you a new code');
+        }),
         finalize(() => {
           this.resending = false;
           this._cdRef.markForCheck();
         }),
       )
-      .subscribe(() => {
-        this._clearCode();
-        this._message.success('We sent you a new code');
-      });
+      .subscribe();
   }
 
   public validateCode = (): Observable<any> => {
