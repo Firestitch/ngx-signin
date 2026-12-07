@@ -75,6 +75,14 @@ export class SigninComponent implements OnInit {
     if(redirect) {
       this._signService.redirect = redirect;
     }
+
+    // ?oneTimeCode=1 with an email opens on the code screen: the code is sent
+    // to that email and signs in in place of the password. Change email goes
+    // back to the usual sign-in.
+    const email = this.email || this._route.snapshot.queryParams.email;
+    if (email && this._route.snapshot.queryParams.oneTimeCode) {
+      this.oneTimePasswordMode(email);
+    }
   }
 
   public verificationRequired(verificationMethod: IFsVerificationMethod): void {
