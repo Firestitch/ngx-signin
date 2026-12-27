@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { MatTooltip } from '@angular/material/tooltip';
 
@@ -21,6 +22,7 @@ import { SigninStates } from '../../../../consts/signin-states.const';
 import { SigninTypes } from '../../../../consts/signin-types.const';
 import { SigninVerificationCodeStates } from '../../../../consts/signin-verification-code-states.const';
 import { SigninState } from '../../../../enums/signin-state.enum';
+import { SigninAccountLinkPipe } from '../../pipes/signin-account-link.pipe';
 
 
 @Component({
@@ -37,6 +39,8 @@ import { SigninState } from '../../../../enums/signin-state.enum';
     FsDeviceModule,
     FsIpModule,
     FsDateModule,
+    RouterLink,
+    SigninAccountLinkPipe,
   ],
 })
 export class FsSigninsComponent implements OnInit, OnDestroy {
@@ -53,6 +57,18 @@ export class FsSigninsComponent implements OnInit, OnDestroy {
   @Input()
   public accountId: number;
 
+  /**
+   * Where a person's name links to, as router link commands with :accountId in place of
+   * their account's id: ['/admin/accounts/accounts', ':accountId']. A sign-in with no account,
+   * or with a deleted one, shows the name as plain text.
+   */
+  public accountLink = input<string | string[]>();
+
+  /**
+   * Emits the sign-in whose name was clicked. Not used when accountLink is set.
+   *
+   * @deprecated Use accountLink, which makes the name a real link.
+   */
   @Output()
   public accountClick = new EventEmitter();
 

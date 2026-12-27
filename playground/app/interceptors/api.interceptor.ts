@@ -15,7 +15,10 @@ export class ApiInterceptor implements HttpInterceptor {
   }
 
   public intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    const url = 'https://specify.firestitch.dev/api/'.concat(req.url);
+    // The sign-ins are for a signed-in admin alone, so the demo reads its own sample of them
+    const url = req.url === 'signins' ?
+      'assets/signins.json' :
+      'https://specify.firestitch.dev/api/'.concat(req.url);
 
     return next.handle(req.clone({ url }));
   }

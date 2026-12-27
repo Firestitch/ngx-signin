@@ -13,7 +13,11 @@
           text="?">
         </fs-badge>
         <div>
-          @if (accountClick.observers.length && row.account) {
+          @if (accountLink() | signinAccountLink:row; as link) {
+            <a [routerLink]="link">
+              <ng-container *ngTemplateOutlet="account"></ng-container>
+            </a>
+          } @else if (!accountLink() && accountClick.observers.length && row.account) {
             <a (click)="accountClick.emit(row)">
               <ng-container *ngTemplateOutlet="account"></ng-container>
             </a>

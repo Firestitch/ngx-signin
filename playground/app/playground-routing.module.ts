@@ -5,6 +5,8 @@ import { ExamplesComponent, SigninContainerComponent } from './components';
 
 const routes: Routes = [
   { path: '', component: ExamplesComponent },
+  // Where the Sign Ins example links a person to
+  { path: 'accounts/:accountId', component: ExamplesComponent },
   { 
     path: 'signin',
     component: SigninContainerComponent,
